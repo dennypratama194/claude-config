@@ -25,7 +25,8 @@ description **within each pair**, then apply:
 | PASS | FAIL | ⚠️ Disputed — show both perspectives |
 | FAIL | WARN | ❌ Fail — use the more severe detail |
 | WARN | PASS | ⚠️ Needs attention — use the warning detail |
-| SKIP (either) | any | — Not applicable |
+| SKIP | FAIL or WARN | ⚠️ Disputed — show both perspectives (either order) |
+| SKIP | PASS or SKIP | — Not applicable (either order) |
 
 If a `[SHARED]` check appears in only one report of its pair, include it and flag it:
 "⚠️ single-agent only — counterpart did not report".

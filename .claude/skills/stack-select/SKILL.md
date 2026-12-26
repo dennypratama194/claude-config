@@ -9,13 +9,13 @@ Clean up CLAUDE.md after a stack has been chosen. Removes all unused stack and s
 
 1. Read CLAUDE.md in the current project root.
 
-2. Identify the chosen stack. It is the one line in the `## Stack` section that is **not** a placeholder — i.e. it is filled in without square-bracket `[...]` tokens and matches one of the known stacks:
+2. Identify the chosen stack: the one the user named, or the only line left under `## Stack`. The known stacks are:
    - Vanilla HTML / CSS / JavaScript
    - Astro + CSS
    - React + Tailwind CSS
    - WordPress
 
-   If no stack has been chosen yet (all lines are still placeholders), stop and ask the user which stack to use before proceeding.
+   If several lines are left and the user has not named one, stop and ask which stack to use before proceeding.
 
 3. Remove every stack line in `## Stack` that does not match the chosen stack.
    Keep the chosen line exactly as-is.

@@ -1,13 +1,12 @@
 ---
 paths:
-  - "**/*.js"
-  - "**/*.mjs"
   - "**/assets/js/**"
   - "**/*.astro"
 ---
 
 # GSAP Rules
-# Loaded for JS files and .astro files. Single source of truth for GSAP setup and lifecycle.
+# Loaded for assets/js and .astro files; standards.md points here for every other stack.
+# Single source of truth for GSAP setup and lifecycle.
 
 ## Install Method — depends on the stack
 
@@ -15,7 +14,7 @@ paths:
 |---|---|
 | Vanilla HTML/CSS/JS | CDN only. No npm, no build step. |
 | Astro | npm — `import gsap from 'gsap'`. Never CDN in Astro. |
-| React / Next.js | Don't. Use Motion (`motion/react`) — see standards.md. |
+| React / Next.js | npm — `gsap` plus `@gsap/react`. Never CDN. |
 
 Register plugins explicitly, once, before any animation:
 
@@ -32,6 +31,7 @@ Bind to the right event or animations silently never run:
 | Vanilla HTML | `DOMContentLoaded` |
 | Astro **with** `<ClientRouter />` in the layout | `astro:page-load` — fires on first load *and* every client-side navigation |
 | Astro **without** `<ClientRouter />` | `DOMContentLoaded` — `astro:page-load` never fires |
+| React / Next.js | Inside `useGSAP(() => { ... }, { scope: ref })` in a client component — it reverts the animations on unmount |
 
 Check `Layout.astro` for `<ClientRouter />` before choosing. Guessing produces a page
 where nothing animates and nothing errors, which is the hardest version to debug.

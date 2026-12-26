@@ -55,8 +55,8 @@ the single biggest win available and no format change fixes it.
 Use the first available tool:
 
 ```bash
-# 1. The project's own sharp, if installed
-npx --no-install sharp -i IN -o OUT -f webp -q 82
+# 1. The project's own sharp, if installed (run from the project root)
+node -e "require('sharp')(process.argv[1]).webp({ quality: 82 }).toFile(process.argv[2])" IN OUT
 
 # 2. ffmpeg
 ffmpeg -v error -i IN -c:v libwebp -quality 82 -compression_level 6 -y OUT
@@ -110,7 +110,7 @@ project supports old browsers):
 ### Framework notes
 
 - **Next.js** — use `next/image`; it handles format, sizing and lazy-loading. Supply
-  `width`/`height` (or `fill` plus a sized parent) and `priority` on the LCP image.
+  `width`/`height` (or `fill` plus a sized parent) and `preload` on the LCP image (`priority` in Next.js 15 and older).
   Do not hand-convert images that `next/image` will serve.
 - **Astro** — prefer `astro:assets` (`<Image />`) over raw `<img>` for local images;
   it emits the dimensions itself.

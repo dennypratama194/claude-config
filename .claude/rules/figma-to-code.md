@@ -83,7 +83,7 @@ every Figma value falls into one of three buckets:
 - Figma component variants (Size: sm/md/lg, State: default/hover/disabled) → component props
 - Figma boolean properties → optional props or conditional classes
 - Figma instance swap → `children` prop or slot pattern
-- Implement all variants that exist in the design — do not flatten to a single state
+- Implement every variant and state this screen uses — do not flatten to a single state
 
 ### Values → Tokens
 - Spacing: map to project spacing scale — never hardcode raw Figma px values
@@ -94,7 +94,7 @@ every Figma value falls into one of three buckets:
 ## What "Done" Means
 
 - Layout matches design at all four breakpoints: 375px / 768px / 1024px / 1440px
-- All component variants present in the design are implemented
+- All variants and states this screen uses are implemented
 - Typography hierarchy is preserved — heading levels match visual weight
 - Spacing is consistent with the rest of the site, not just this section
 - Interactive states implemented: hover, focus, active, disabled (wherever the design specifies)

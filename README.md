@@ -20,13 +20,13 @@ claude-config/
   .claude/
     settings.json             ← Allow/deny permissions
 
-    rules/
-      html-static.md          ← Loaded for *.html and *.css only
+    rules/                    ← NOT copied per project — linked once per device
+                                 (see Device Setup below)
+      html-static.md          ← Loaded for *.html, assets/css and assets/js
       astro-static.md         ← Loaded for *.astro only
-      react-components.md     ← Loaded for *.tsx and *.jsx only
-      nextjs.md               ← Loaded for app/ and pages/ router files only
-      wordpress.md            ← Loaded for *.php and WP files only
-      gsap.md                 ← Loaded for *.js and *.astro — GSAP setup + lifecycle
+      react.md                ← Loaded for *.tsx and *.jsx only (React and Next.js)
+      wordpress.md            ← Loaded for *.php and wp-content only
+      gsap.md                 ← Loaded for *.astro and assets/js; standards.md points to it
       figma-to-code.md        ← Canonical Figma policy; explicitly read by build-from-figma
 
     skills/
@@ -75,7 +75,8 @@ Then run the workflow from the target project:
 Keep the responsibilities separate: `figma-to-code.md` owns translation policy,
 `build-from-figma` owns workflow order and retry limits, and `figma-visual-qa` owns
 visual comparison and verdicts. The skill explicitly reads the rule even for routes
-outside its path globs. Copy the rule and QA agent alongside the skill.
+outside its path globs. Copy the QA agent alongside the skill; both read the rule from
+`~/claude-config`.
 
 The skill reads the design and existing codebase, implements in one coordinated context,
 runs the project's existing checks, delegates screenshot comparison to the read-only
@@ -99,9 +100,21 @@ Then in `~/.claude/CLAUDE.md`:
 @~/claude-config/standards.md
 ```
 
-That's it. The standards now apply to **every** project on that machine, template
-or not. To change them: edit `standards.md`, commit, `git pull` on the other device.
-Never edit the standards in two places.
+Then link the rules folder, so the rules load in every project too:
+
+```bash
+# Mac / Linux
+[ -e ~/.claude/rules ] || ln -s ~/claude-config/.claude/rules ~/.claude/rules
+```
+
+```powershell
+# Windows (PowerShell)
+New-Item -ItemType Junction -Path "$HOME\.claude\rules" -Target "$HOME\claude-config\.claude\rules"
+```
+
+That's it. The standards and rules now apply to **every** project on that machine, template
+or not. To change them: edit them here, commit, `git pull` on the other device.
+Never edit them in two places.
 
 ---
 
@@ -109,11 +122,12 @@ Never edit the standards in two places.
 
 **Step 1 — Copy the config into your project**
 ```
-Copy .claude/ folder → your-project/.claude/
+Copy .claude/ folder → your-project/.claude/ (without rules/)
 Copy CLAUDE.md      → your-project/CLAUDE.md
 Copy .gitignore     → your-project/.gitignore (or merge with existing)
 ```
-Do **not** copy `standards.md` — it loads from your global config already.
+Do **not** copy `standards.md` or `.claude/rules/` — they load from your global config already.
+A project that has its own copy loads both, and the copy goes stale.
 
 **Step 2 — Edit CLAUDE.md**
 Fill in the placeholders: project name, stack, constraints, style reference file.
@@ -130,6 +144,7 @@ Rules with a `paths:` block only load when Claude touches matching files.
 
 - Working on a `.html` file → `html-static.md` loads
 - Working on a `.astro` file → `astro-static.md` loads
+- Working on a `.tsx` file → `react.md` loads
 - Working on `.php` → `wordpress.md` loads
 - Working on anything → `standards.md` always loads (via your global config)
 
@@ -181,6 +196,6 @@ Only update rule files when your global standards change across all projects.
   defer to it rather than restating it.
 - `.claude/agents/audit-*.md` — update when an audit check changes; the skill just orchestrates
 - `html-static.md` / `astro-static.md` — update when your static site workflow changes
-- `react-components.md` — update when your React conventions change
+- `react.md` — update when your React or Next.js conventions change
 - `wordpress.md` — update when your WP workflow changes
 - Add new rule files for new stacks (e.g. `shopify.md`, `svelte.md`)

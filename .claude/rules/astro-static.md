@@ -1,13 +1,10 @@
 ---
 paths:
   - "**/*.astro"
-  - "src/components/**"
-  - "src/pages/**"
-  - "src/layouts/**"
 ---
 
 # Astro Static Rules
-# Loaded only when working with .astro files or Astro project folders
+# Loaded only when working with .astro files
 
 ## Read First
 Before touching any page or component, read:
@@ -25,12 +22,13 @@ Do NOT create a component that already exists with a different name.
 - Pages go in src/pages/ — one file per route
 - Reusable UI goes in src/components/
 - Layouts go in src/layouts/
-- Static assets go in public/ — never in src/
+- Local images go in src/ (for example src/assets/) and render with `<Image />` from `astro:assets`, so Astro
+  can optimize them. public/ is only for files served as they are: favicon, robots.txt, downloads
 - Use Astro.props for all component data — no hardcoded content inside components
 
 ## JavaScript
 - Script goes in <script> tags inside .astro files or separate .ts files
-- GSAP setup, lifecycle and cleanup: see `.claude/rules/gsap.md` (loads with this file).
+- GSAP setup, lifecycle and cleanup: see `~/claude-config/.claude/rules/gsap.md` (loads with this file).
   The short version: import via npm, never CDN, and which event you bind to depends on
   whether <ClientRouter /> is in Layout.astro — check before writing any animation.
 
@@ -39,7 +37,7 @@ Do NOT create a component that already exists with a different name.
 - If a design decision conflicts with an existing pattern, flag it. Don't pick silently.
 
 ## What "Done" Means
-- Page renders correctly at 375 / 768 / 1440px
+- Page renders correctly at 375 / 768 / 1024 / 1440px
 - No console errors
 - Styles inherited from layout — no duplicated CSS
 - Hover and focus states implemented

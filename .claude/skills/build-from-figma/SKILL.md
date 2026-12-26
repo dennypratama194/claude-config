@@ -20,7 +20,7 @@ The user's invocation authorizes edits needed for this implementation. It does n
 
 ## 2. Build a design contract before coding
 
-Explicitly read [the canonical Figma-to-code rule](../../rules/figma-to-code.md) before any design extraction or implementation, even when the target files do not match its path globs. If the file is missing or unreadable, stop and request it; do not reconstruct its policy from memory.
+Explicitly read the canonical Figma-to-code rule, `~/claude-config/.claude/rules/figma-to-code.md`, before any design extraction or implementation, even when the target files do not match its path globs. If the file is missing or unreadable, stop and request it; do not reconstruct its policy from memory.
 
 Follow that rule for design extraction, token reconciliation, component reuse, assets, motion, responsive decisions, and implementation acceptance criteria. Do not maintain a second translation checklist here. Project-specific constraints still apply; surface conflicts for the user to resolve.
 

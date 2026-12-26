@@ -2,10 +2,6 @@
 paths:
   - "**/*.php"
   - "**/wp-content/**"
-  - "**/themes/**"
-  - "**/plugins/**"
-  - "functions.php"
-  - "style.css"
 ---
 
 # WordPress Rules
