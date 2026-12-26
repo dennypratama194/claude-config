@@ -24,6 +24,10 @@ Edit here, commit, then `git pull` on the other device.
 For coding tasks, use the `ponytail` skill. Don't use it for website-design-standard work:
 there the design sets the scope, not the smallest change.
 
+## Games
+The Layout, Typography, Default Stack and Animation sections below are for websites and web apps.
+Inside a game, follow that game's own `CLAUDE.md` and design docs instead.
+
 ## Layout
 - Max content width: 1440px
 - Container padding: 24px (mobile) → 48px (tablet) → 80px (desktop)
