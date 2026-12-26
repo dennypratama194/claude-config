@@ -56,7 +56,7 @@ Start or reuse the local development server without killing unrelated processes.
 - canonical rule path, implementation plan, and approved project-specific exceptions
 - previously retrieved design context and reference screenshots, where accessible
 
-The evaluator owns the comparison method, severity definitions, and pass criteria in `.claude/agents/figma-visual-qa.md`; do not duplicate them here. If the evaluator is unavailable, report visual QA as incomplete.
+The evaluator owns the comparison method, severity definitions, and pass criteria in `~/claude-config/.claude/agents/figma/figma-visual-qa.md`; do not duplicate them here. If the evaluator is unavailable, report visual QA as incomplete.
 
 Run an initial evaluation. For NEEDS CORRECTION, fix confirmed in-scope findings and re-evaluate after each correction round, at most twice (three evaluations total). Stop on PASS or INCOMPLETE. After the limit, report remaining findings without claiming completion. Re-run relevant deterministic checks after the final code changes.
 

@@ -14,7 +14,7 @@ claude-config/
   standards.md                ← Canonical base standards. NOT copied per project —
                                  imported once per device (see Device Setup below)
 
-  CLAUDE.md                   ← Template. Copy + edit per project
+  CLAUDE.template.md          ← Template. Copy to your project as CLAUDE.md, then edit
   .gitignore
 
   .claude/
@@ -29,18 +29,19 @@ claude-config/
       gsap.md                 ← Loaded for *.astro and assets/js; standards.md points to it
       figma-to-code.md        ← Canonical Figma policy; explicitly read by build-from-figma
 
-    skills/
+    skills/                   ← the first four are linked once per device,
+                                 the last two are copied per project
       build-from-figma/       ← /build-from-figma — Figma → code → visual QA → audit
-      handoff-audit/          ← /handoff-audit — orchestrates the 19 agents below
       handoff-audit-lite/     ← /handoff-audit-lite — fast single-pass audit
-      performance-audit/     ← /performance-audit — audit / optimize / verify performance
       optimize-images/        ← /optimize-images — WebP + width/height + lazy loading
+      performance-audit/      ← /performance-audit — audit / optimize / verify performance
+      handoff-audit/          ← /handoff-audit — orchestrates the 19 agents below
       stack-select/           ← /stack-select — prune CLAUDE.md to the chosen stack
 
     agents/
+      figma/                  ← figma-visual-qa: Figma vs local screenshots (linked once per device)
       audit-*.md              ← 18 read-only inspectors (tools: Read, Grep, Glob)
       audit-reconciler.md     ← consolidates their 18 reports into one
-      figma-visual-qa.md       ← read-only Figma vs local screenshot evaluator
 
     hooks/
       format.mjs              ← PostToolUse: runs the project's own prettier after edits
@@ -75,8 +76,8 @@ Then run the workflow from the target project:
 Keep the responsibilities separate: `figma-to-code.md` owns translation policy,
 `build-from-figma` owns workflow order and retry limits, and `figma-visual-qa` owns
 visual comparison and verdicts. The skill explicitly reads the rule even for routes
-outside its path globs. Copy the QA agent alongside the skill; both read the rule from
-`~/claude-config`.
+outside its path globs. The skill and the QA agent are linked once per device, and
+both read the rule from `~/claude-config`.
 
 The skill reads the design and existing codebase, implements in one coordinated context,
 runs the project's existing checks, delegates screenshot comparison to the read-only
@@ -100,19 +101,26 @@ Then in `~/.claude/CLAUDE.md`:
 @~/claude-config/standards.md
 ```
 
-Then link the rules folder, so the rules load in every project too:
+Then link the rules, the everyday commands and the Figma checker, so they work in every
+project too. Running this again is safe:
 
 ```bash
 # Mac / Linux
-[ -e ~/.claude/rules ] || ln -s ~/claude-config/.claude/rules ~/.claude/rules
+mkdir -p ~/.claude/skills ~/.claude/agents
+for p in rules agents/figma skills/build-from-figma skills/handoff-audit-lite skills/optimize-images skills/performance-audit; do
+  [ -e ~/.claude/$p ] || ln -s ~/claude-config/.claude/$p ~/.claude/$p
+done
 ```
 
 ```powershell
 # Windows (PowerShell)
-New-Item -ItemType Junction -Path "$HOME\.claude\rules" -Target "$HOME\claude-config\.claude\rules"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills", "$HOME\.claude\agents" | Out-Null
+foreach ($p in 'rules', 'agents\figma', 'skills\build-from-figma', 'skills\handoff-audit-lite', 'skills\optimize-images', 'skills\performance-audit') {
+  if (-not (Test-Path "$HOME\.claude\$p")) { New-Item -ItemType Junction -Path "$HOME\.claude\$p" -Target "$HOME\claude-config\.claude\$p" | Out-Null }
+}
 ```
 
-That's it. The standards and rules now apply to **every** project on that machine, template
+That's it. The standards, rules and commands now apply to **every** project on that machine, template
 or not. To change them: edit them here, commit, `git pull` on the other device.
 Never edit them in two places.
 
@@ -122,9 +130,9 @@ Never edit them in two places.
 
 **Step 1 — Copy the config into your project**
 ```
-Copy .claude/ folder → your-project/.claude/ (without rules/)
-Copy CLAUDE.md      → your-project/CLAUDE.md
-Copy .gitignore     → your-project/.gitignore (or merge with existing)
+Copy .claude/ folder    → your-project/.claude/ (without rules/)
+Copy CLAUDE.template.md → your-project/CLAUDE.md
+Copy .gitignore         → your-project/.gitignore (or merge with existing)
 ```
 Do **not** copy `standards.md` or `.claude/rules/` — they load from your global config already.
 A project that has its own copy loads both, and the copy goes stale.

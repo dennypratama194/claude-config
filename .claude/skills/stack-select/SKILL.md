@@ -13,6 +13,7 @@ Clean up CLAUDE.md after a stack has been chosen. Removes all unused stack and s
    - Vanilla HTML / CSS / JavaScript
    - Astro + CSS
    - React + Tailwind CSS
+   - Next.js + Tailwind CSS
    - WordPress
 
    If several lines are left and the user has not named one, stop and ask which stack to use before proceeding.
@@ -24,6 +25,7 @@ Clean up CLAUDE.md after a stack has been chosen. Removes all unused stack and s
    - Vanilla HTML → `Vanilla HTML: index.html`
    - Astro → `Astro: src/layouts/Layout.astro`
    - React → `React: src/components/Layout.tsx`
+   - Next.js → `Next.js: app/layout.tsx + app/globals.css`
    - WordPress → `WordPress: functions.php + style.css`
    Remove all other style-reference lines.
 
@@ -41,11 +43,13 @@ Stack selected: React + Tailwind CSS
 Removed from ## Stack:
   - Vanilla HTML / CSS / JavaScript
   - Astro + CSS
+  - Next.js + Tailwind CSS
   - WordPress (theme: [theme name])
 
 Removed from ## Style Reference:
   - Vanilla HTML: index.html
   - Astro: src/layouts/Layout.astro
+  - Next.js: app/layout.tsx + app/globals.css
   - WordPress: functions.php + style.css
 
 CLAUDE.md is now clean. No commit made.

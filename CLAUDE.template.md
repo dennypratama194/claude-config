@@ -9,6 +9,7 @@ Staging: [URL]
 - Vanilla HTML / CSS / JavaScript
 - Astro + CSS
 - React + Tailwind CSS
+- Next.js + Tailwind CSS
 - WordPress (theme: [theme name])
 
 ## Style Reference
@@ -16,6 +17,7 @@ Staging: [URL]
 - Vanilla HTML: index.html
 - Astro: src/layouts/Layout.astro
 - React: src/components/Layout.tsx
+- Next.js: app/layout.tsx + app/globals.css
 - WordPress: functions.php + style.css
 
 ## Active Constraints

@@ -70,9 +70,10 @@ Scale: 12/14/16/18/20/24/28/32/40/48/56/64/72px
 - Every motion needs intent. Nothing decorative.
 
 ## Deployment Checklist
-Run `/handoff-audit` only before final delivery (it starts 19 agents). It checks
-code quality, SEO, performance, accessibility, security, mobile and deployment.
-`/handoff-audit-lite` for a fast mid-project check.
+`/handoff-audit-lite` is the everyday check and works in every project.
+Run the full `/handoff-audit` only before final delivery: it starts 19 agents, and it only exists in
+projects where the template's `.claude` folder was copied. It checks code quality, SEO, performance,
+accessibility, security, mobile and deployment.
 
 Do not maintain a second checklist here; the audit agents are the source of truth.
 
